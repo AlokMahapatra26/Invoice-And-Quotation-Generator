@@ -175,6 +175,37 @@ export default function InvoiceForm({ data, onChange }: InvoiceFormProps) {
                     </div>
                 </div>
 
+                <div className="h-6 w-px bg-gray-200 hidden sm:block" />
+
+                <div className="flex items-center gap-3">
+                    <div className="relative flex items-center">
+                        <input
+                            type="checkbox"
+                            id="enablePartialPayment"
+                            checked={data.enablePartialPayment || false}
+                            onChange={(e) => onChange({ ...data, enablePartialPayment: e.target.checked })}
+                            className="peer h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
+                        />
+                        <label htmlFor="enablePartialPayment" className="ml-2 text-sm font-medium text-gray-700 select-none cursor-pointer">
+                            Partial Payment
+                        </label>
+                    </div>
+                    {data.enablePartialPayment && (
+                        <div className="relative w-32 animate-in fade-in slide-in-from-left-2 duration-200">
+                            <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value={data.partialAmount || 0}
+                                onChange={(e) => onChange({ ...data, partialAmount: parseFloat(e.target.value) || 0 })}
+                                className="input-field py-1.5 pl-7"
+                                placeholder="Amount"
+                            />
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">{data.currency}</span>
+                        </div>
+                    )}
+                </div>
+
                 <div className="flex items-center gap-6 ml-auto flex-wrap">
                     <div className="flex items-center gap-3">
                         <label className="text-xs font-medium text-gray-500 whitespace-nowrap">Discount (%):</label>

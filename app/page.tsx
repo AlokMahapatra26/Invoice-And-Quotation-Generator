@@ -50,14 +50,31 @@ export default function Home() {
   return (
     <main className="min-h-screen p-6 md:p-8 lg:p-12">
       <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
+        {/* Branding Header */}
+        <div className="flex flex-col md:flex-row justify-between items-center mb-8 pb-6 border-b border-gray-100">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl overflow-hidden shadow-sm">
+              <img
+                src="https://3m5xtway2q.ufs.sh/f/S42A1xYeZVRMFUjVvlJsHQbNlzWy89D0147ZIuM3twYRxUKJ"
+                alt="DAVLabs Logo"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">IAQG</h1>
+              <p className="text-sm text-gray-500 font-medium">Bill and Quotation Generator by DAVLabs</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Controls Header */}
         <header className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
           <div className="flex items-center gap-2 p-1 bg-gray-100 rounded-lg">
             <button
               onClick={() => setMode("invoice")}
               className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${mode === "invoice"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
                 }`}
             >
               <FileText size={16} />
@@ -66,8 +83,8 @@ export default function Home() {
             <button
               onClick={() => setMode("quotation")}
               className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${mode === "quotation"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
                 }`}
             >
               <FileSpreadsheet size={16} />

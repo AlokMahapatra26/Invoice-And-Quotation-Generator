@@ -22,6 +22,8 @@ export interface InvoiceData {
     notes: string;
     logo: string | null;
     enableQuantity: boolean;
+    enablePartialPayment?: boolean;
+    partialAmount?: number;
 }
 
 export interface QuotationData {
@@ -63,6 +65,8 @@ export const initialInvoiceData: InvoiceData = {
     notes: "Thank you for your business!",
     logo: null,
     enableQuantity: true,
+    enablePartialPayment: false,
+    partialAmount: 0,
 };
 
 export const initialQuotationData: QuotationData = {

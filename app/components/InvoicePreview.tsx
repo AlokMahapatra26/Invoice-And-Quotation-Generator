@@ -110,6 +110,18 @@ export default function InvoicePreview({ data }: InvoicePreviewProps) {
                         <span>Total</span>
                         <span>{data.currency}{total.toFixed(2)}</span>
                     </div>
+                    {data.enablePartialPayment && (
+                        <>
+                            <div className="flex justify-between text-[13px] text-[#86868b] pt-2">
+                                <span>Amount Paid</span>
+                                <span className="text-[#1d1d1f]">{data.currency}{(data.partialAmount || 0).toFixed(2)}</span>
+                            </div>
+                            <div className="flex justify-between text-base font-semibold text-[#1d1d1f] pt-2 border-t border-[#e5e5e5]">
+                                <span>Balance Due</span>
+                                <span>{data.currency}{(total - (data.partialAmount || 0)).toFixed(2)}</span>
+                            </div>
+                        </>
+                    )}
                 </div>
             </div>
 
@@ -120,6 +132,12 @@ export default function InvoicePreview({ data }: InvoicePreviewProps) {
                     <p className="text-[12px] text-[#86868b] whitespace-pre-line leading-relaxed">{data.notes}</p>
                 </div>
             )}
+
+            <div className="mt-8 text-right">
+                <p className="text-[10px] text-[#86868b]">
+                    Bill generated using IAQG billing and quotation tool by DAVLabs Solution, create your bill visit <a href="https://iaqg.vercel.app" target="_blank" rel="noreferrer" className="underline">iaqg.vercel.app</a>
+                </p>
+            </div>
         </div>
     );
 }

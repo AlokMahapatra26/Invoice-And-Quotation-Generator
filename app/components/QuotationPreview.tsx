@@ -132,6 +132,12 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
                     <p className="text-[12px] text-[#86868b] whitespace-pre-line leading-relaxed">{data.notes}</p>
                 </div>
             )}
+
+            <div className="mt-8 text-right">
+                <p className="text-[10px] text-[#86868b]">
+                    Bill generated using IAQG billing and quotation tool by DAVLabs Solution, create your bill visit <a href="https://iaqg.vercel.app" target="_blank" rel="noreferrer" className="underline">iaqg.vercel.app</a>
+                </p>
+            </div>
         </div>
     );
 }
